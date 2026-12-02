@@ -22,7 +22,7 @@
         --serif:"Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         --disp:"Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         --sans:"Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        --flip-dur:.55s;
+        --flip-dur:.85s;
         --flip-ease:cubic-bezier(.645,.045,.355,1);
       }
       html,body{ height:100%; }
@@ -794,7 +794,7 @@
           const steps = Math.max(1, Math.ceil(dt / 0.008));
           const h = dt / steps;
           for (let s = 0; s < steps; s++){
-            const acc = -190 * (st.angle - st.target) - 27 * st.vel;
+            const acc = -64 * (st.angle - st.target) - 15.5 * st.vel;
             st.vel += acc * h;
             st.angle += st.vel * h;
           }
@@ -970,7 +970,7 @@
         const startA = dir > 0 ? 0 : -180, target = dir > 0 ? -180 : 0;
         sh._angle = startA;
         sh.style.transform = "rotateY(" + startA + "deg)";
-        springTo("sheet", startA, target, dir > 0 ? -540 : 540, sheetApply(sh), () => {
+        springTo("sheet", startA, target, dir > 0 ? -290 : 290, sheetApply(sh), () => {
           if (dir < 0) showSingle(to);
           dropSheet(sh);
         });
@@ -992,7 +992,7 @@
           leaf++;
           applySpread();
           if (REDUCED){ busy.delete(i); applySpread(); return; }
-          flipLeaf(i, -180, -540);
+          flipLeaf(i, -180, -290);
         }
         else turnSingle(1);
       }
@@ -1005,7 +1005,7 @@
           leaf--;
           applySpread();
           if (REDUCED){ busy.delete(i); applySpread(); return; }
-          flipLeaf(i, 0, 540);
+          flipLeaf(i, 0, 290);
         }
         else turnSingle(-1);
       }
