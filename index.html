@@ -794,12 +794,12 @@
           const steps = Math.max(1, Math.ceil(dt / 0.008));
           const h = dt / steps;
           for (let s = 0; s < steps; s++){
-            const acc = -20.9 * (st.angle - st.target) - 8.86 * st.vel;
+            const acc = -9.29 * (st.angle - st.target) - 5.91 * st.vel;
             st.vel += acc * h;
             st.angle += st.vel * h;
           }
           st.apply(st.angle, st.vel);
-          if (Math.abs(st.angle - st.target) < 0.08 && Math.abs(st.vel) < 3){
+          if (Math.abs(st.angle - st.target) < 0.08 && Math.abs(st.vel) < 2){
             st.apply(st.target, 0);
             anims.delete(key);
             if (st.done) st.done();
@@ -970,7 +970,7 @@
         const startA = dir > 0 ? 0 : -180, target = dir > 0 ? -180 : 0;
         sh._angle = startA;
         sh.style.transform = "rotateY(" + startA + "deg)";
-        springTo("sheet", startA, target, dir > 0 ? -166 : 166, sheetApply(sh), () => {
+        springTo("sheet", startA, target, dir > 0 ? -111 : 111, sheetApply(sh), () => {
           if (dir < 0) showSingle(to);
           dropSheet(sh);
         });
@@ -992,7 +992,7 @@
           leaf++;
           applySpread();
           if (REDUCED){ busy.delete(i); applySpread(); return; }
-          flipLeaf(i, -180, -166);
+          flipLeaf(i, -180, -111);
         }
         else turnSingle(1);
       }
@@ -1005,7 +1005,7 @@
           leaf--;
           applySpread();
           if (REDUCED){ busy.delete(i); applySpread(); return; }
-          flipLeaf(i, 0, 166);
+          flipLeaf(i, 0, 111);
         }
         else turnSingle(-1);
       }
@@ -1113,13 +1113,13 @@
           const newLeaf = target === -180 ? d.idx + 1 : d.idx;
           if (newLeaf !== leaf){ leaf = newLeaf; }
           applySpread();
-          flipLeaf(d.idx, target, d.vel / 1.75);
+          flipLeaf(d.idx, target, d.vel / 2.63);
         } else {
           const sh = sheet;
           if (!sh) return;
           const a = sh._angle || 0;
           if (target === undefined) target = a < -70 ? -180 : 0;
-          springTo("sheet", a, target, d.vel / 1.75, sheetApply(sh), () => {
+          springTo("sheet", a, target, d.vel / 2.63, sheetApply(sh), () => {
             if (d.dir > 0 && target === 0) showSingle(d.from);
             if (d.dir < 0 && target === 0) showSingle(d.to);
             dropSheet(sh);
